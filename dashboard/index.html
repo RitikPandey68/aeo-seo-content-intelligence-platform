@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AEO & SEO Content Intelligence Platform</title>
+  <link rel="stylesheet" href="/dashboard/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Background Glows -->
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+  <div class="glow glow-3"></div>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo-icon"><i class="fa-solid fa-brain-circuit"></i></div>
+        <h2>AEO & SEO <span>Intelligence</span></h2>
+      </div>
+      
+      <nav class="nav-menu">
+        <button class="nav-item active" data-tab="audit-tab">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Audit Dashboard</span>
+        </button>
+        <button class="nav-item" data-tab="brief-tab">
+          <i class="fa-solid fa-file-invoice"></i>
+          <span>Brief Generator</span>
+        </button>
+        <button class="nav-item" data-tab="tools-tab">
+          <i class="fa-solid fa-screwdriver-wrench"></i>
+          <span>Schema & Meta Tools</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p>API Version 1.0.0</p>
+        <p class="github-link"><i class="fa-brands fa-github"></i> <a href="https://github.com/RitikPandey68" target="_blank">RitikPandey68</a></p>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Header / Bar -->
+      <header class="top-bar">
+        <div class="page-title">
+          <h1 id="current-tab-title">Audit Dashboard</h1>
+          <p id="current-tab-desc">Run content audits and track answer engine optimization readiness.</p>
+        </div>
+        
+        <div class="audit-input-group">
+          <div class="input-wrapper">
+            <i class="fa-solid fa-link"></i>
+            <input type="text" id="audit-url" placeholder="https://example.com/page-to-audit" value="https://example.com">
+          </div>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-tag"></i>
+            <input type="text" id="audit-keywords" placeholder="keywords (comma separated)" value="seo tools, aeo optimization, artificial intelligence">
+          </div>
+          <button id="run-audit-btn" class="btn btn-primary btn-glow">
+            <span class="btn-text">Analyze Site</span>
+            <i class="fa-solid fa-bolt"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- TAB 1: AUDIT DASHBOARD -->
+      <section id="audit-tab" class="tab-content active">
+        <!-- Dashboard Loader -->
+        <div id="audit-loader" class="loader-container hidden">
+          <div class="spinner"></div>
+          <p>Running comprehensive search & answer engine diagnostics...</p>
+        </div>
+
+        <!-- Dashboard Content -->
+        <div id="audit-results-area">
+          <!-- Score Cards Grid -->
+          <div class="scores-grid">
+            <!-- Card 1: AEO Score -->
+            <div class="glass-card score-card">
+              <div class="score-header">
+                <h3>AEO Readiness</h3>
+                <span class="info-tooltip" title="Measures how ready your content is for Answer Engines like Google Featured Snippets and direct Q&A bots"><i class="fa-solid fa-circle-info"></i></span>
+              </div>
+              <div class="score-body">
+                <div class="gauge-wrapper">
+                  <svg viewBox="0 0 100 100" class="gauge">
+                    <circle class="bg" cx="50" cy="50" r="45"></circle>
+                    <circle class="value aeo-gauge-val" cx="50" cy="50" r="45" style="stroke-dashoffset: 282;"></circle>
+                  </svg>
+                  <div class="gauge-center">
+                    <span id="aeo-score-num" class="score-number">--</span>
+                    <span class="score-grade" id="aeo-score-grade">--</span>
+                  </div>
+                </div>
+                <div class="score-meta">
+                  <span id="aeo-score-band" class="badge badge-neutral">--</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: GEO Score -->
+            <div class="glass-card score-card">
+              <div class="score-header">
+                <h3>GEO / AI Citation</h3>
+                <span class="info-tooltip" title="Measures the likelihood of your brand/content being cited by generative engines (Perplexity, ChatGPT, Gemini)"><i class="fa-solid fa-circle-info"></i></span>
+              </div>
+              <div class="score-body">
+                <div class="gauge-wrapper">
+                  <svg viewBox="0 0 100 100" class="gauge">
+                    <circle class="bg" cx="50" cy="50" r="45"></circle>
+                    <circle class="value geo-gauge-val" cx="50" cy="50" r="45" style="stroke-dashoffset: 282;"></circle>
+                  </svg>
+                  <div class="gauge-center">
+                    <span id="geo-score-num" class="score-number">--</span>
+                    <span class="score-grade" id="geo-score-grade">--</span>
+                  </div>
+                </div>
+                <div class="score-meta">
+                  <span id="geo-score-band" class="badge badge-neutral">--</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: On-Page SEO -->
+            <div class="glass-card score-card">
+              <div class="score-header">
+                <h3>On-Page SEO</h3>
+                <span class="info-tooltip" title="Calculates traditional on-page optimization matching titles, headers, keyword density, and length"><i class="fa-solid fa-circle-info"></i></span>
+              </div>
+              <div class="score-body">
+                <div class="gauge-wrapper">
+                  <svg viewBox="0 0 100 100" class="gauge">
+                    <circle class="bg" cx="50" cy="50" r="45"></circle>
+                    <circle class="value onpage-gauge-val" cx="50" cy="50" r="45" style="stroke-dashoffset: 282;"></circle>
+                  </svg>
+                  <div class="gauge-center">
+                    <span id="onpage-score-num" class="score-number">--</span>
+                    <span class="score-grade" id="onpage-score-grade">--</span>
+                  </div>
+                </div>
+                <div class="score-meta">
+                  <span id="onpage-score-band" class="badge badge-neutral">--</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 4: Core Web Vitals -->
+            <div class="glass-card score-card">
+              <div class="score-header">
+                <h3>Core Web Vitals</h3>
+                <span class="info-tooltip" title="Measures UX and page speed scores based on LCP, FID, and CLS thresholds"><i class="fa-solid fa-circle-info"></i></span>
+              </div>
+              <div class="score-body">
+                <div class="gauge-wrapper">
+                  <svg viewBox="0 0 100 100" class="gauge">
+                    <circle class="bg" cx="50" cy="50" r="45"></circle>
+                    <circle class="value cwv-gauge-val" cx="50" cy="50" r="45" style="stroke-dashoffset: 282;"></circle>
+                  </svg>
+                  <div class="gauge-center">
+                    <span id="cwv-score-num" class="score-number">--</span>
+                    <span class="score-grade" id="cwv-score-grade">--</span>
+                  </div>
+                </div>
+                <div class="score-meta">
+                  <span id="cwv-score-band" class="badge badge-neutral">--</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts and Analytics Grid -->
+          <div class="analytics-grid">
+            <div class="glass-card chart-card">
+              <h3>Organic Clicks & Impressions Trend</h3>
+              <div class="chart-container">
+                <canvas id="clicksTrendChart"></canvas>
+              </div>
+            </div>
+            <div class="glass-card chart-card-small">
+              <h3>Search Intent Distribution</h3>
+              <div class="chart-container">
+                <canvas id="intentChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Columns: Keywords & Recommendations -->
+          <div class="dashboard-details-grid">
+            <!-- Keyword Rankings Card -->
+            <div class="glass-card table-card">
+              <div class="card-header">
+                <h3>Ranked Keywords & Intent Analysis</h3>
+                <div class="card-actions">
+                  <button class="btn btn-secondary btn-xs" id="export-csv"><i class="fa-solid fa-file-export"></i> CSV</button>
+                </div>
+              </div>
+              <div class="table-wrapper">
+                <table id="keywords-table">
+                  <thead>
+                    <tr>
+                      <th>Keyword</th>
+                      <th>Intent</th>
+                      <th>Avg Pos</th>
+                      <th>Clicks</th>
+                      <th>Impressions</th>
+                      <th>CTR</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="placeholder-row">
+                      <td colspan="6" class="text-center">Run an audit to view ranked keywords.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Optimization Recommendations Card -->
+            <div class="glass-card list-card">
+              <div class="card-header">
+                <h3>Top Strategic Actions</h3>
+                <span class="badge badge-purple">AI Recommended</span>
+              </div>
+              <ul class="recommendation-list" id="rec-list">
+                <li class="placeholder-item text-center">Run an audit to see strategic suggestions.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: BRIEF GENERATOR -->
+      <section id="brief-tab" class="tab-content">
+        <div class="generator-panel glass-card">
+          <div class="panel-form">
+            <h2>Generate Optimized Brief</h2>
+            <p>Produce structured guidelines that help content writers capture featured snippets & AI mentions.</p>
+            
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="brief-kw">Focus Keyword</label>
+                <input type="text" id="brief-kw" placeholder="e.g. cloud hosting reviews">
+              </div>
+              <div class="form-group">
+                <label for="brief-target-url">Target URL (Optional)</label>
+                <input type="text" id="brief-target-url" placeholder="e.g. https://yoursite.com/cloud-hosting">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="brief-competitors">Competitors (Comma separated URLs)</label>
+              <input type="text" id="brief-competitors" placeholder="e.g. competitor1.com, competitor2.com">
+            </div>
+
+            <button id="generate-brief-btn" class="btn btn-primary btn-glow">
+              <span>Create Content Brief</span>
+              <i class="fa-solid fa-file-pen"></i>
+            </button>
+          </div>
+
+          <div class="brief-preview-area">
+            <div class="preview-header">
+              <h3>Content Brief Preview</h3>
+              <button id="download-brief-btn" class="btn btn-secondary btn-sm hidden"><i class="fa-solid fa-download"></i> Markdown</button>
+            </div>
+            
+            <div id="brief-loader" class="loader-container hidden">
+              <div class="spinner"></div>
+              <p>Analyzing competitor landscapes and structuring outlines...</p>
+            </div>
+
+            <div id="brief-placeholder" class="preview-placeholder">
+              <i class="fa-solid fa-file-lines"></i>
+              <p>Fill out the parameters on the left and click "Create Content Brief" to generate formatting templates and keyword guidance.</p>
+            </div>
+
+            <div id="brief-content" class="brief-markdown-view hidden">
+              <!-- Rendered Brief goes here -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SCHEMA & META TOOLS -->
+      <section id="tools-tab" class="tab-content">
+        <div class="tools-grid">
+          <!-- Schema Generator Card -->
+          <div class="glass-card tool-panel">
+            <h2>JSON-LD Schema Generator</h2>
+            <p>Generate search engine and answer engine friendly structured markup.</p>
+
+            <div class="form-group">
+              <label for="schema-type">Schema Type</label>
+              <select id="schema-type">
+                <option value="FAQPage">FAQ Page Schema</option>
+                <option value="HowTo">HowTo (Step-by-step) Schema</option>
+                <option value="Article">Article / Blog Schema</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="schema-title">Title / Name</label>
+              <input type="text" id="schema-title" placeholder="e.g. FAQ about cloud hosting">
+            </div>
+
+            <div class="form-group">
+              <label for="schema-url">Page URL</label>
+              <input type="text" id="schema-url" placeholder="https://example.com/page">
+            </div>
+
+            <div class="form-group">
+              <label for="schema-desc">Description</label>
+              <textarea id="schema-desc" placeholder="Brief page description..."></textarea>
+            </div>
+
+            <div class="faq-input-area" id="faq-fields">
+              <h4>FAQ Q&A Pairs</h4>
+              <div class="faq-row">
+                <input type="text" class="faq-q" placeholder="Question 1">
+                <input type="text" class="faq-a" placeholder="Answer 1">
+              </div>
+              <div class="faq-row">
+                <input type="text" class="faq-q" placeholder="Question 2">
+                <input type="text" class="faq-a" placeholder="Answer 2">
+              </div>
+            </div>
+
+            <button id="generate-schema-btn" class="btn btn-primary mt-1">Generate Schema</button>
+          </div>
+
+          <!-- Tool Output Panel -->
+          <div class="glass-card tool-output">
+            <div class="output-header">
+              <h3>Generated Markup Output</h3>
+              <button id="copy-markup-btn" class="btn btn-secondary btn-sm"><i class="fa-solid fa-copy"></i> Copy Code</button>
+            </div>
+            <div class="code-wrapper">
+              <pre><code id="markup-code-block">// Output will appear here after clicking generate...</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/dashboard/app.js"></script>
+</body>
+</html>
