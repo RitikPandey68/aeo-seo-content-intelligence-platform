@@ -444,23 +444,51 @@ document.addEventListener('DOMContentLoaded', () => {
     a.click();
   });
 
-  // ── SCHEMA GENERATOR ────────────────────────────────────────────────────────
+  // ── SCHEMA & META GENERATOR TOOLS ───────────────────────────────────────────
 
+  const toolSelectSchema = document.getElementById('tool-select-schema');
+  const toolSelectMeta = document.getElementById('tool-select-meta');
+  const schemaToolPanel = document.getElementById('schema-tool-panel');
+  const metaToolPanel = document.getElementById('meta-tool-panel');
+  const metaScoreArea = document.getElementById('meta-score-area');
+  const metaScoreVal = document.getElementById('meta-score-val');
+  const metaRecList = document.getElementById('meta-rec-list');
+  const markupCodeBlock = document.getElementById('markup-code-block');
+  const copyMarkupBtn = document.getElementById('copy-markup-btn');
+
+  // Toggle sub-tools
+  toolSelectSchema.addEventListener('click', () => {
+    toolSelectSchema.classList.add('active');
+    toolSelectMeta.classList.remove('active');
+    schemaToolPanel.classList.remove('hidden');
+    metaToolPanel.classList.add('hidden');
+    metaScoreArea.classList.add('hidden');
+    markupCodeBlock.textContent = '// Output will appear here after clicking generate...';
+  });
+
+  toolSelectMeta.addEventListener('click', () => {
+    toolSelectMeta.classList.add('active');
+    toolSelectSchema.classList.remove('active');
+    metaToolPanel.classList.remove('hidden');
+    schemaToolPanel.classList.add('hidden');
+    metaScoreArea.classList.add('hidden');
+    markupCodeBlock.textContent = '// Output will appear here after clicking generate...';
+  });
+
+  // Schema generation
   const generateSchemaBtn = document.getElementById('generate-schema-btn');
   const schemaTypeSelect = document.getElementById('schema-type');
   const schemaTitleInput = document.getElementById('schema-title');
   const schemaUrlInput = document.getElementById('schema-url');
   const schemaDescInput = document.getElementById('schema-desc');
-  const markupCodeBlock = document.getElementById('markup-code-block');
-  const copyMarkupBtn = document.getElementById('copy-markup-btn');
 
   generateSchemaBtn.addEventListener('click', async () => {
     const schemaType = schemaTypeSelect.value;
     const title = schemaTitleInput.value.trim();
     const url = schemaUrlInput.value.trim();
     const description = schemaDescInput.value.trim();
+    metaScoreArea.classList.add('hidden');
 
-    // Fetch FAQs
     const faqRows = document.querySelectorAll('.faq-row');
     const faqs = [];
     faqRows.forEach(row => {
@@ -493,6 +521,72 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (err) {
       console.error(err);
       markupCodeBlock.textContent = '// Error connecting to Schema API.';
+    }
+  });
+
+  // Meta tag generation
+  const generateMetaBtn = document.getElementById('generate-meta-btn');
+  const metaKeywordInput = document.getElementById('meta-keyword');
+  const metaUrlInput = document.getElementById('meta-url');
+  const metaSiteNameInput = document.getElementById('meta-site-name');
+  const metaAuthorInput = document.getElementById('meta-author');
+
+  generateMetaBtn.addEventListener('click', async () => {
+    const keyword = metaKeywordInput.value.trim();
+    const url = metaUrlInput.value.trim();
+    const siteName = metaSiteNameInput.value.trim();
+    const author = metaAuthorInput.value.trim();
+
+    if (!keyword) {
+      alert('Focus keyword is required to generate meta tags.');
+      return;
+    }
+
+    try {
+      const response = await fetch('/api/meta', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          keyword: keyword,
+          url: url || "https://example.com",
+          site_name: siteName || "Your Website",
+          author: author || ""
+        })
+      });
+
+      const resData = await response.json();
+      if (resData.success) {
+        markupCodeBlock.textContent = resData.html_snippet;
+        
+        // Show quality scoring area
+        metaScoreArea.classList.remove('hidden');
+        metaScoreVal.textContent = `${resData.quality_score}/100`;
+        
+        // Reset classes
+        metaScoreVal.className = 'badge';
+        if (resData.quality_score >= 80) metaScoreVal.classList.add('badge-good');
+        else if (resData.quality_score >= 50) metaScoreVal.classList.add('badge-warn');
+        else metaScoreVal.classList.add('badge-bad');
+
+        // Render recommendations
+        metaRecList.innerHTML = '';
+        if (resData.recommendations && resData.recommendations.length > 0) {
+          resData.recommendations.forEach(rec => {
+            const li = document.createElement('li');
+            li.textContent = rec;
+            metaRecList.appendChild(li);
+          });
+        } else {
+          metaRecList.innerHTML = '<li>All meta tags are perfectly optimized!</li>';
+        }
+      } else {
+        markupCodeBlock.textContent = '// Meta tags generation failed.';
+        metaScoreArea.classList.add('hidden');
+      }
+    } catch (err) {
+      console.error(err);
+      markupCodeBlock.textContent = '// Error connecting to Meta API.';
+      metaScoreArea.classList.add('hidden');
     }
   });
 

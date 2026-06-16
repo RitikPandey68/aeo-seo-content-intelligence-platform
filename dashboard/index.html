@@ -292,9 +292,15 @@
 
       <!-- TAB 3: SCHEMA & META TOOLS -->
       <section id="tools-tab" class="tab-content">
-        <div class="tools-grid">
+        <!-- Sub navigation for tools -->
+        <div class="tools-subnav">
+          <button class="btn btn-secondary btn-sm active" id="tool-select-schema">Schema Generator</button>
+          <button class="btn btn-secondary btn-sm" id="tool-select-meta">Meta Tag Generator</button>
+        </div>
+
+        <div class="tools-grid mt-1">
           <!-- Schema Generator Card -->
-          <div class="glass-card tool-panel">
+          <div class="glass-card tool-panel" id="schema-tool-panel">
             <h2>JSON-LD Schema Generator</h2>
             <p>Generate search engine and answer engine friendly structured markup.</p>
 
@@ -337,12 +343,50 @@
             <button id="generate-schema-btn" class="btn btn-primary mt-1">Generate Schema</button>
           </div>
 
+          <!-- Meta Tag Generator Card -->
+          <div class="glass-card tool-panel hidden" id="meta-tool-panel">
+            <h2>SEO & AEO Meta Tag Generator</h2>
+            <p>Generate optimized title tags, meta descriptions, Open Graph, and Twitter Cards.</p>
+
+            <div class="form-group">
+              <label for="meta-keyword">Focus Keyword</label>
+              <input type="text" id="meta-keyword" placeholder="e.g. best coding tools">
+            </div>
+
+            <div class="form-group">
+              <label for="meta-url">Target URL</label>
+              <input type="text" id="meta-url" placeholder="https://example.com/blog/best-coding-tools">
+            </div>
+
+            <div class="form-group">
+              <label for="meta-site-name">Site / Brand Name</label>
+              <input type="text" id="meta-site-name" placeholder="e.g. RitikTech">
+            </div>
+
+            <div class="form-group">
+              <label for="meta-author">Author</label>
+              <input type="text" id="meta-author" placeholder="e.g. Ritik Pandey">
+            </div>
+
+            <button id="generate-meta-btn" class="btn btn-primary mt-1">Generate Meta Tags</button>
+          </div>
+
           <!-- Tool Output Panel -->
           <div class="glass-card tool-output">
             <div class="output-header">
               <h3>Generated Markup Output</h3>
               <button id="copy-markup-btn" class="btn btn-secondary btn-sm"><i class="fa-solid fa-copy"></i> Copy Code</button>
             </div>
+
+            <!-- Quality score display for meta tag generator -->
+            <div class="meta-score-display hidden" id="meta-score-area">
+              <div class="meta-score-row">
+                <span>Meta Quality Score:</span>
+                <span id="meta-score-val" class="badge">--/100</span>
+              </div>
+              <ul class="meta-rec-list" id="meta-rec-list"></ul>
+            </div>
+
             <div class="code-wrapper">
               <pre><code id="markup-code-block">// Output will appear here after clicking generate...</code></pre>
             </div>
